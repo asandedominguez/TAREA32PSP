@@ -23,11 +23,10 @@ public class Tarea32 {
         urls.add(url1);
         urls.add(url2);
 
-        try {
-            for (int i = 0; i < urls.size(); i++) {
-                String url = urls.get(i);
+        for (int i = 0; i < urls.size(); i++) {
+            String url = urls.get(i);
 
-
+            try {
                 HttpRequest creacion = HttpRequest.newBuilder()
                         .uri(URI.create(url))
                         .GET()
@@ -43,12 +42,15 @@ public class Tarea32 {
                     media += fin - inicio;
                 }
 
-                System.out.println("Tiempo medio de respuesta: " + (media/3) / 1000000);
+                System.out.println("Tiempo medio de respuesta: " + (media / 3) / 1000000);
 
+            } catch (Exception h) {
+                System.out.println(h.getMessage());
             }
 
-        } catch (Exception e) {
-            System.out.println("Error: " + e.getMessage());
         }
     }
 }
+
+
+        
