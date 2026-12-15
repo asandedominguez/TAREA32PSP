@@ -71,13 +71,18 @@ public class Tarea32 {
 
 
             } catch (Exception h) {
-                System.out.println("La web no reponde: " + h.getMessage());
+                System.out.println("La web no responde: " + h.getMessage());
             }
 
         }
 
-        System.out.println("La web más rápida ha sido: " + web + "con una media de" + muyGrande + "ms");
-        System.out.println("La web con más contenido ha sido: " + webP + " con " + muchoContenido + " caracteres");
+        if (!web.isEmpty() || !webP.isEmpty()) {
+            System.out.println("La web más rápida ha sido: " + web + "con una media de " + muyGrande + "ms");
+            System.out.println("La web con más contenido ha sido: " + webP + " con " + muchoContenido + " caracteres");
+        }
+        else {
+            System.out.println("Ninguna URL responde");
+        }
     }
 }
 
