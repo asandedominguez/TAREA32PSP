@@ -1,9 +1,7 @@
-import java.io.IOException;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
-import java.net.http.HttpTimeoutException;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
@@ -57,8 +55,6 @@ public class Tarea32 {
 
                 System.out.println("Tiempo medio de respuesta: " + tiempo + "ms");
 
-
-
                 if (tiempo < muyGrande) {
                     muyGrande = tiempo;
                     web = url;
@@ -68,7 +64,6 @@ public class Tarea32 {
                     muchoContenido = contenido;
                     webP = url;
                 }
-
 
             } catch (Exception h) {
                 System.out.println("La web no responde: " + h.getMessage());
