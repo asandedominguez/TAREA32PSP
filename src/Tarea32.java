@@ -40,10 +40,10 @@ public class Tarea32 {
                     Long inicio = System.nanoTime();
                     HttpResponse<String> respuesta = envio.send(creacion, HttpResponse.BodyHandlers.ofString());
                     Long fin = System.nanoTime();
-                    media = fin - inicio;
+                    media += fin - inicio;
                 }
 
-                System.out.println("Tiempo medio de respuesta: " + media);
+                System.out.println("Tiempo medio de respuesta: " + (media/3) / 1000000);
 
             }
 
