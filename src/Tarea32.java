@@ -24,8 +24,9 @@ public class Tarea32 {
         urls.add(url2);
 
         try {
-            for (int i = 0; i <= urls.toArray().length; i++) {
+            for (int i = 0; i < urls.size(); i++) {
                 String url = urls.get(i);
+
 
                 HttpRequest creacion = HttpRequest.newBuilder()
                         .uri(URI.create(url))
@@ -33,24 +34,18 @@ public class Tarea32 {
                         .timeout(Duration.ofSeconds(4))
                         .build();
 
-                HttpResponse<String> respuesta = envio.send(creacion, HttpResponse.BodyHandlers.ofString());
+                long media = 0;
 
-                int codigo = respuesta.statusCode();
-                System.out.println("Estado: " + codigo);
-
-                if (codigo >= 200 && codigo < 300) {
-                    System.out.println("Estado: Éxito");
-                } else if (codigo >= 300 && codigo < 400) {
-                    System.out.println("Estado: Redirección");
-                } else if (codigo >= 400 && codigo < 500) {
-                    System.out.println("Estado: Error del cliente");
-                } else if (codigo >= 500 && codigo < 600) {
-                    System.out.println("Estado: Error del servidor");
+                for (int e = 0; e < 3; e++) {
+                    Long inicio = System.nanoTime();
+                    HttpResponse<String> respuesta = envio.send(creacion, HttpResponse.BodyHandlers.ofString());
+                    Long fin = System.nanoTime();
+                    media = fin - inicio;
                 }
 
-                System.out.println("Nº caracteres de la respuesta: " + respuesta.body().length());
-            }
+                System.out.println("Tiempo medio de respuesta: " + media);
 
+            }
 
         } catch (Exception e) {
             System.out.println("Error: " + e.getMessage());
